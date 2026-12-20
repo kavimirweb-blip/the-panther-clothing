@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Panther Clothing — Imported menswear, Chhatarpur & Lajpat Nagar, Delhi</title>
+<meta name="description" content="Imported menswear in Delhi: jackets, blazers, denim, knitwear, shirts and watches. Two stores, retail and wholesale. Concept website.">
+<meta name="theme-color" content="#0A0A0B">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Brief — Business: imported menswear, two Delhi stores, retail + wholesale. Personality: loud, confident, street-luxe.
+   One idea: their shop is walls of folded colour, so every rack gets its own colour world. Signature: colour tiles that open the catalogue + a WhatsApp order list. */
+:root{--ink:#0A0A0B;--ink2:#151517;--paper:#F4F1EA;--white:#fff;--lime:#C8FF2D;--pink:#FF2E8B;--blue:#2B59FF;--orange:#FF6A13;--violet:#7A3CFF;--yellow:#FFD60A;
+--disp:'Anton','Impact',sans-serif;--body:'Space Grotesk',system-ui,sans-serif;--r:6px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--ink);color:var(--white);line-height:1.5;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+.wrap{width:min(1320px,100% - 48px);margin-inline:auto}
+.disp{font-family:var(--disp);text-transform:uppercase;letter-spacing:.005em;line-height:.92;font-weight:400}
+.kick{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:.6rem;padding:.95rem 1.5rem;font-weight:700;font-size:.95rem;letter-spacing:.02em;border-radius:var(--r);transition:transform .2s,box-shadow .2s,background .2s}
+.btn.lime{background:var(--lime);color:var(--ink)}
+.btn.lime:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--white)}
+.btn.line{border:2px solid currentColor}
+.btn.line:hover{background:var(--white);color:var(--ink)}
+.btn.dark{background:var(--ink);color:var(--white)}
+.btn.dark:hover{transform:translate(-3px,-3px);box-shadow:5px 5px 0 var(--lime)}
+
+/* top bar + header */
+.top{background:var(--lime);color:var(--ink);font-size:.78rem;font-weight:600;text-align:center;padding:.45rem 1rem}
+header{position:sticky;top:0;z-index:50;background:rgba(10,10,11,.92);backdrop-filter:blur(12px);border-bottom:1px solid #26262a}
+.hd{display:flex;align-items:center;justify-content:space-between;height:68px;gap:1rem}
+.logo{font-family:var(--disp);font-size:1.7rem;letter-spacing:.02em;text-transform:uppercase;display:flex;align-items:center;gap:.5rem;line-height:1}
+.logo i{width:11px;height:11px;background:var(--lime);border-radius:50%;display:inline-block}
+nav.main{display:flex;gap:2rem;font-weight:600;font-size:.92rem}
+nav.main a{position:relative;padding:.3rem 0}
+nav.main a::after{content:"";position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--lime);transition:width .25s}
+nav.main a:hover::after{width:100%}
+.hd .acts{display:flex;gap:.6rem;align-items:center}
+.bagbtn{display:flex;align-items:center;gap:.5rem;padding:.6rem 1rem;border:2px solid #3a3a3f;border-radius:var(--r);font-weight:700;font-size:.9rem}
+.bagbtn b{background:var(--lime);color:var(--ink);min-width:22px;height:22px;border-radius:11px;display:grid;place-items:center;font-size:.78rem;padding:0 6px}
+.menu{display:none;width:44px;height:44px;border:2px solid #3a3a3f;border-radius:var(--r);align-items:center;justify-content:center;flex-direction:column;gap:5px}
+.menu i{display:block;width:20px;height:2px;background:#fff}
+.drawer{position:fixed;inset:0 0 0 auto;width:min(86vw,340px);background:var(--ink2);z-index:80;transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);padding:5rem 1.6rem 2rem;display:flex;flex-direction:column;gap:1.2rem;font-family:var(--disp);font-size:2.2rem;text-transform:uppercase}
+.drawer.open{transform:none}
+.drawer .x{position:absolute;top:1rem;right:1rem;width:44px;height:44px;font-size:1.6rem;font-family:var(--body)}
+
+/* hero */
+.hero{position:relative;padding:3.2rem 0 0;overflow:hidden}
+.hero .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:2rem;align-items:center;min-height:calc(100svh - 120px)}
+.hero h1{font-size:clamp(3.2rem,7.2vw,7.4rem);margin:1.1rem 0 1.4rem}
+.hero h1 em{font-style:normal;color:var(--lime);display:block}
+.hero p.lead{max-width:34rem;font-size:1.12rem;color:#cfcfd4}
+.hero .cta{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:2rem}
+.stack{position:relative;height:min(78vh,640px);min-height:480px}
+.stack .blk{position:absolute;border-radius:var(--r)}
+.stack .b1{background:var(--pink);inset:6% 12% 4% 2%;transform:rotate(-5deg)}
+.stack .b2{background:var(--blue);inset:10% 0 12% 24%;transform:rotate(4deg)}
+.stack figure{position:absolute;overflow:hidden;border-radius:var(--r);box-shadow:0 20px 50px rgba(0,0,0,.45)}
+.stack figure img{width:100%;height:100%;object-fit:cover}
+.stack .f1{left:14%;top:2%;width:62%;height:80%;transform:rotate(-1.5deg);z-index:2}
+.stack .f2{right:-2%;bottom:0;width:36%;height:44%;transform:rotate(5deg);z-index:3;border:4px solid var(--ink)}
+.stack .f3{left:-3%;bottom:6%;width:32%;height:38%;transform:rotate(-6deg);z-index:3;border:4px solid var(--ink)}
+.badge{position:absolute;right:2%;top:2%;width:128px;height:128px;z-index:4}
+.badge svg{width:100%;height:100%;animation:spin 18s linear infinite}
+.badge .c{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--disp);font-size:1.25rem;color:var(--ink);line-height:1;text-align:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid #2a2a2e;margin-top:3rem}
+.facts div{padding:1.3rem 1.2rem;border-right:1px solid #2a2a2e}
+.facts div:last-child{border:0}
+.facts b{display:block;font-family:var(--disp);font-size:2.3rem;font-weight:400;color:var(--lime);line-height:1}
+.facts span{font-size:.85rem;color:#aaa}
+
+/* ticker */
+.tick{background:var(--lime);color:var(--ink);overflow:hidden;white-space:nowrap;border-block:2px solid var(--ink)}
+.tick .t{display:inline-flex;gap:2.2rem;padding:.9rem 0;animation:mq 34s linear infinite;font-family:var(--disp);font-size:1.7rem;text-transform:uppercase;line-height:1}
+.tick .t span::after{content:"✺";margin-left:2.2rem}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* racks */
+.racks{background:var(--paper);color:var(--ink);padding:6rem 0}
+.sec-h{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-bottom:2.6rem;flex-wrap:wrap}
+.sec-h h2{font-size:clamp(3rem,7vw,6.4rem)}
+.sec-h p{max-width:26rem;color:#55524b}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tile{position:relative;overflow:hidden;border-radius:var(--r);min-height:340px;padding:1.5rem;display:flex;flex-direction:column;justify-content:space-between;text-align:left;color:var(--ink);transition:transform .3s}
+.tile:hover{transform:translateY(-6px)}
+.tile h3{font-size:clamp(2.2rem,3.8vw,3.4rem);position:relative;z-index:2;max-width:56%}
+.tile small{font-weight:700;position:relative;z-index:2;display:flex;align-items:center;gap:.5rem}
+.tile small::after{content:"→";transition:transform .25s}
+.tile:hover small::after{transform:translateX(6px)}
+.tile img{position:absolute;right:-6%;bottom:-4%;width:58%;height:88%;object-fit:cover;border-radius:var(--r);transform:rotate(4deg);transition:transform .4s;box-shadow:0 14px 30px rgba(0,0,0,.28)}
+.tile:hover img{transform:rotate(0) scale(1.04)}
+.tile.w{color:#fff}
+
+/* shop */
+.shop{background:var(--white);color:var(--ink);padding:6rem 0}
+.chips{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2rem}
+.chip{padding:.6rem 1.1rem;border:2px solid var(--ink);border-radius:40px;font-weight:700;font-size:.88rem;transition:.2s}
+.chip:hover{background:var(--ink);color:#fff}
+.chip.on{background:var(--ink);color:var(--lime)}
+.pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 18px}
+.card{display:flex;flex-direction:column}
+.card .im{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:var(--r);background:#ddd}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.card:hover .im img{transform:scale(1.06)}
+.card .tag{position:absolute;left:10px;top:10px;padding:.28rem .65rem;font-size:.72rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:3px;color:var(--ink)}
+.card h3{font-size:1.02rem;font-weight:700;margin:.85rem 0 .1rem}
+.card .pr{font-size:.82rem;color:#6a675f;margin-bottom:.7rem}
+.card .row{display:flex;gap:.5rem;margin-top:auto}
+.card select{flex:0 0 76px;border:2px solid var(--ink);border-radius:var(--r);padding:.55rem .4rem;font:600 .85rem var(--body);background:#fff;color:var(--ink)}
+.card .add{flex:1;background:var(--ink);color:#fff;border-radius:var(--r);font-weight:700;font-size:.88rem;padding:.6rem;transition:.2s}
+.card .add:hover{background:var(--lime);color:var(--ink)}
+.card .add.done{background:var(--lime);color:var(--ink)}
+.note{margin-top:2.4rem;font-size:.88rem;color:#6a675f;max-width:46rem}
+
+/* wholesale */
+.whole{background:var(--blue);padding:6rem 0}
+.whole .grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+.whole h2{font-size:clamp(3rem,7vw,6rem);margin:1rem 0 1.4rem}
+.whole ul{list-style:none;display:grid;gap:.6rem;margin-top:1.4rem}
+.whole li{display:flex;gap:.8rem;font-weight:600}
+.whole li::before{content:"✓";display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--lime);color:var(--ink);font-size:.8rem;flex:none}
+form.f{background:var(--ink);padding:2rem;border-radius:var(--r);display:grid;gap:1rem;box-shadow:10px 10px 0 var(--lime)}
+form.f label{display:grid;gap:.35rem;font-size:.8rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#bbb}
+form.f input,form.f select{background:#1d1d20;border:2px solid #34343a;border-radius:var(--r);padding:.85rem .9rem;color:#fff;font:500 1rem var(--body)}
+form.f input:focus,form.f select:focus{border-color:var(--lime);outline:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+
+/* videos */
+.vids{background:var(--ink);padding:6rem 0}
+.vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.v{display:block}
+.v .th{position:relative;aspect-ratio:16/9;overflow:hidden;border-radius:var(--r)}
+.v .th img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.v:hover .th img{transform:scale(1.05)}
+.v .th::after{content:"▶";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(.8);width:62px;height:62px;border-radius:50%;background:var(--lime);color:var(--ink);display:grid;place-items:center;font-size:1.1rem;padding-left:4px;opacity:0;transition:.3s}
+.v:hover .th::after{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.v h3{font-size:1.05rem;margin-top:.9rem}
+.v span{font-size:.85rem;color:#9a9aa0}
+
+/* stores */
+.stores{background:var(--pink);color:var(--ink);padding:6rem 0}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.store{background:var(--ink);color:#fff;border-radius:var(--r);padding:2.2rem;display:flex;flex-direction:column;gap:1rem}
+.store h3{font-size:2.8rem;color:var(--lime)}
+.store address{font-style:normal;color:#d5d5d9}
+.store .acts{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:auto;padding-top:.8rem}
+.store .tbc{font-size:.8rem;color:#9a9aa0}
+.follow{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:2rem}
+.follow a{background:var(--ink);color:#fff;padding:.85rem 1.2rem;border-radius:var(--r);font-weight:700;font-size:.9rem;transition:.2s}
+.follow a:hover{background:var(--lime);color:var(--ink)}
+
+footer{background:var(--ink);padding:5rem 0 2rem;overflow:hidden}
+.mark{font-family:var(--disp);text-transform:uppercase;font-size:clamp(4rem,19vw,19rem);line-height:.85;color:transparent;-webkit-text-stroke:2px #3a3a3f;white-space:nowrap;text-align:center;margin-bottom:2rem}
+.fl{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.85rem;color:#9a9aa0;border-top:1px solid #26262a;padding-top:1.4rem}
+
+/* list drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:90;opacity:0;pointer-events:none;transition:.3s}
+.scrim.open{opacity:1;pointer-events:auto}
+.list{position:fixed;inset:0 0 0 auto;width:min(94vw,440px);background:var(--paper);color:var(--ink);z-index:100;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
+.list.open{transform:none}
+.list .lh{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 1.4rem;border-bottom:2px solid var(--ink)}
+.list .lh h3{font-size:2rem}
+.list .lh button{width:44px;height:44px;font-size:1.5rem}
+.list .lb{flex:1;overflow:auto;padding:1rem 1.4rem}
+.li{display:grid;grid-template-columns:64px 1fr auto;gap:.9rem;align-items:center;padding:.8rem 0;border-bottom:1px solid #d8d4c8}
+.li img{width:64px;height:80px;object-fit:cover;border-radius:4px}
+.li b{display:block;font-size:.95rem}
+.li small{color:#6a675f}
+.q{display:flex;align-items:center;gap:.4rem}
+.q button{width:30px;height:30px;border:2px solid var(--ink);border-radius:50%;font-weight:700}
+.empty{padding:3rem 0;text-align:center;color:#6a675f}
+.list .lf{padding:1.2rem 1.4rem;border-top:2px solid var(--ink);display:grid;gap:.8rem;background:var(--white)}
+.list .lf select,.list .lf input{border:2px solid var(--ink);border-radius:var(--r);padding:.75rem;font:500 1rem var(--body)}
+.list .lf p{font-size:.78rem;color:#6a675f}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--lime);color:var(--ink);font-weight:700;padding:.8rem 1.3rem;border-radius:var(--r);z-index:120;transition:transform .35s;box-shadow:4px 4px 0 var(--ink)}
+.toast.on{transform:translate(-50%,0)}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:1040px){
+ nav.main{display:none}.menu{display:flex}.hd .acts .btn{display:none}
+ .hero .grid{grid-template-columns:1fr;min-height:0}
+ .stack{height:520px;margin-top:1rem}
+ .tiles{grid-template-columns:1fr 1fr}
+ .pgrid{grid-template-columns:repeat(3,1fr)}
+ .whole .grid,.sgrid{grid-template-columns:1fr}
+ .vgrid{grid-template-columns:1fr 1fr}
+ .facts{grid-template-columns:1fr 1fr}.facts div:nth-child(2){border-right:0}.facts div:nth-child(-n+2){border-bottom:1px solid #2a2a2e}
+}
+@media(max-width:640px){
+ .wrap{width:calc(100% - 32px)}
+ .hero{padding-top:2rem}.hero h1{font-size:clamp(3.2rem,16vw,5rem)}
+ .stack{height:420px;min-height:0}.badge{width:92px;height:92px}.badge .c{font-size:.95rem}
+ .tiles{grid-template-columns:1fr}.tile{min-height:260px}
+ .pgrid{grid-template-columns:1fr 1fr;gap:22px 12px}
+ .card .row{flex-direction:column}.card select{flex:none}
+ .vgrid{grid-template-columns:1fr}
+ .two{grid-template-columns:1fr}
+ .racks,.shop,.whole,.vids,.stores{padding:4rem 0}
+ .tick .t{font-size:1.3rem}
+ .bagbtn span{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<div class="top">Concept website by Kavimir · Prices are shared on WhatsApp — nothing here is a final price</div>
+
+<header>
+ <div class="wrap hd">
+  <a href="#top" class="logo" aria-label="The Panther Clothing"><i></i>The Panther</a>
+  <nav class="main" aria-label="Main">
+   <a href="#racks">Racks</a><a href="#shop">Shop</a><a href="#wholesale">Wholesale</a><a href="#videos">Videos</a><a href="#stores">Stores</a>
+  </nav>
+  <div class="acts">
+   <a class="btn lime" href="https://wa.me/917303036707" target="_blank" rel="noopener">WhatsApp</a>
+   <button class="bagbtn" id="openList" aria-label="Open my list"><span>My list</span><b id="cnt">0</b></button>
+   <button class="menu" id="menuBtn" aria-label="Open menu"><i></i><i></i><i></i></button>
+  </div>
+ </div>
+</header>
+
+<aside class="drawer" id="drawer" aria-label="Menu">
+ <button class="x" id="closeMenu" aria-label="Close menu">×</button>
+ <a href="#racks">Racks</a><a href="#shop">Shop</a><a href="#wholesale">Wholesale</a><a href="#videos">Videos</a><a href="#stores">Stores</a>
+</aside>
+
+<main id="top">
+<section class="hero">
+ <div class="wrap">
+  <div class="grid">
+   <div>
+    <span class="kick" style="color:var(--lime)">Imported menswear · Chhatarpur & Lajpat Nagar, Delhi</span>
+    <h1 class="disp">Trend follow nahi.<em>Trend set hota hai yahan.</em></h1>
+    <p class="lead">Jackets, blazers, denim, knitwear, shirts and watches, imported and stacked floor to ceiling. Walk in, or pick your pieces here and send the list on WhatsApp.</p>
+    <div class="cta">
+     <a class="btn lime" href="#shop">Shop the racks →</a>
+     <a class="btn line" href="#stores">Find a store</a>
+    </div>
+   </div>
+   <div class="stack" aria-hidden="false">
+    <div class="blk b1"></div><div class="blk b2"></div>
+    <figure class="f1"><img src="img/leopard.jpg" alt="Leopard-print knit sweatshirt held up in the store"></figure>
+    <figure class="f2"><img src="img/varsity.jpg" alt="Racing-style varsity jacket"></figure>
+    <figure class="f3"><img src="img/red-sweater.jpg" alt="Crimson crew-neck sweater"></figure>
+    <div class="badge">
+     <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="60" fill="#C8FF2D"/><defs><path id="cp" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><text font-family="Space Grotesk" font-weight="700" font-size="11.5" letter-spacing="3" fill="#0A0A0B"><textPath href="#cp">IMPORTED · RETAIL + WHOLESALE · DELHI · </textPath></text></svg>
+     <div class="c">DELHI</div>
+    </div>
+   </div>
+  </div>
+  <div class="facts">
+   <div><b>2</b><span>stores in Delhi</span></div>
+   <div><b>Retail + wholesale</b><span>shirts, T-shirts, denim and more</span></div>
+   <div><b>365K+</b><span>views on their YouTube rack tours</span></div>
+   <div><b>All-India</b><span>delivery, as shown on their videos</span></div>
+  </div>
+ </div>
+</section>
+
+<div class="tick" aria-hidden="true"><div class="t">
+ <span>Jackets</span><span>Blazers</span><span>Denim</span><span>Sweatshirts</span><span>Shirts</span><span>Polos</span><span>Trousers</span><span>Watches</span>
+ <span>Jackets</span><span>Blazers</span><span>Denim</span><span>Sweatshirts</span><span>Shirts</span><span>Polos</span><span>Trousers</span><span>Watches</span>
+</div></div>
+
+<section class="racks" id="racks">
+ <div class="wrap">
+  <div class="sec-h rv"><h2 class="disp">Walk the<br>racks.</h2><p>Their shop is walls of folded colour. We gave every rack its own. Tap one and the catalogue filters to it.</p></div>
+  <div class="tiles rv" id="tiles"></div>
+ </div>
+</section>
+
+<section class="shop" id="shop">
+ <div class="wrap">
+  <div class="sec-h rv"><h2 class="disp">Pick your<br>pieces.</h2><p>Add what you like to your list, choose a store, and send it on WhatsApp. They reply with price, size and stock.</p></div>
+  <div class="chips" id="chips" role="tablist" aria-label="Filter by rack"></div>
+  <div class="pgrid" id="pgrid"></div>
+  <p class="note">Photos are frames from The Panther Clothing's own YouTube videos, so stock rotates. Sizes shown are a starting point; availability is confirmed on chat.</p>
+ </div>
+</section>
+
+<section class="whole" id="wholesale">
+ <div class="wrap">
+  <div class="grid">
+   <div class="rv">
+    <span class="kick" style="color:var(--lime)">For shop owners & resellers</span>
+    <h2 class="disp">Buying for<br>a shop?</h2>
+    <p style="max-width:30rem;font-size:1.1rem">The Panther sells wholesale as well as retail. Tell them what you stock and how many pieces, and they will reply with what is available.</p>
+    <ul><li>Shirts and T-shirts</li><li>Jeans and trousers</li><li>Jackets, sweatshirts and winter wear</li></ul>
+   </div>
+   <form class="f rv" id="wf">
+    <label>Your name<input name="n" required autocomplete="name"></label>
+    <div class="two">
+     <label>City<input name="c" required autocomplete="address-level2"></label>
+     <label>Pieces you need<select name="q"><option>20–50</option><option>50–100</option><option>100–300</option><option>300+</option></select></label>
+    </div>
+    <label>What do you stock?<select name="t"><option>Shirts</option><option>T-shirts</option><option>Jeans & trousers</option><option>Jackets & winter wear</option><option>Mixed</option></select></label>
+    <button class="btn lime" type="submit">Send on WhatsApp →</button>
+   </form>
+  </div>
+ </div>
+</section>
+
+<section class="vids" id="videos">
+ <div class="wrap">
+  <div class="sec-h rv"><h2 class="disp">See the<br>whole rack.</h2><p>Full tours of the store on their YouTube channel, 57 videos and counting. Here are the most watched.</p></div>
+  <div class="vgrid rv">
+   <a class="v" href="https://www.youtube.com/watch?v=UgA4jmIAb6k" target="_blank" rel="noopener"><div class="th"><img src="img/v-blazers.jpg" alt="" loading="lazy"></div><h3>Imported blazers</h3><span>39K views · 14 min</span></a>
+   <a class="v" href="https://www.youtube.com/watch?v=Byb6RLhIKrk" target="_blank" rel="noopener"><div class="th"><img src="img/v-leather.jpg" alt="" loading="lazy"></div><h3>Premium and leather jackets</h3><span>28K views · 31 min</span></a>
+   <a class="v" href="https://www.youtube.com/watch?v=hZspBMK__Co" target="_blank" rel="noopener"><div class="th"><img src="img/v-shirts.jpg" alt="" loading="lazy"></div><h3>Imported shirts and denim shirts</h3><span>26K views · 17 min</span></a>
+   <a class="v" href="https://www.youtube.com/watch?v=tkf6loZyBm0" target="_blank" rel="noopener"><div class="th"><img src="img/v-blazers2.jpg" alt="" loading="lazy"></div><h3>Winter blazer collection</h3><span>23K views · 24 min</span></a>
+   <a class="v" href="https://www.youtube.com/watch?v=K7Mq1UkrVGI" target="_blank" rel="noopener"><div class="th"><img src="img/v-sweatshirts.jpg" alt="" loading="lazy"></div><h3>Imported sweatshirts</h3><span>15K views · 50 min</span></a>
+   <a class="v" href="https://www.youtube.com/watch?v=twL3E1RYq-M" target="_blank" rel="noopener"><div class="th"><img src="img/v-jackets.jpg" alt="" loading="lazy"></div><h3>Imported jackets for men</h3><span>9.4K views · 17 min</span></a>
+  </div>
+ </div>
+</section>
+
+<section class="stores" id="stores">
+ <div class="wrap">
+  <div class="sec-h rv"><h2 class="disp">Two stores.<br>Come in.</h2><p style="color:#3a1226">Both stores run the same racks. Call or message first if you are looking for something specific.</p></div>
+  <div class="sgrid rv">
+   <article class="store">
+    <span class="kick" style="color:var(--pink)">Store 01</span>
+    <h3 class="disp">Chhatarpur</h3>
+    <address>B192 Shop, Black Panther,<br>Street Number 6, Chhatarpur Enclave Phase 2,<br>New Delhi</address>
+    <p>📞 <a href="tel:+917303036707"><b>73030 36707</b></a></p>
+    <p class="tbc">Opening hours: to be confirmed by the store</p>
+    <div class="acts">
+     <a class="btn lime" href="https://maps.app.goo.gl/jBQADGnwoiKfPbSg9" target="_blank" rel="noopener">Directions</a>
+     <a class="btn line" href="https://wa.me/917303036707" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+   </article>
+   <article class="store">
+    <span class="kick" style="color:var(--pink)">Store 02</span>
+    <h3 class="disp">Lajpat Nagar</h3>
+    <address>Amar Colony, Lajpat Nagar – 4,<br>New Delhi</address>
+    <p>📞 <a href="tel:+918800895059"><b>88008 95059</b></a></p>
+    <p class="tbc">Opening hours: to be confirmed by the store</p>
+    <div class="acts">
+     <a class="btn lime" href="https://www.google.com/maps/search/?api=1&query=The+Panther+Clothing+Amar+Colony+Lajpat+Nagar+4+New+Delhi" target="_blank" rel="noopener">Directions</a>
+     <a class="btn line" href="https://wa.me/918800895059" target="_blank" rel="noopener">WhatsApp</a>
+    </div>
+   </article>
+  </div>
+  <div class="follow rv">
+   <a href="https://chat.whatsapp.com/GoJS29cuqevL8EddqBtpdO" target="_blank" rel="noopener">Join the WhatsApp community</a>
+   <a href="https://www.instagram.com/thepantherdelhi/" target="_blank" rel="noopener">Instagram @thepantherdelhi</a>
+   <a href="https://www.instagram.com/high_n_luxury/" target="_blank" rel="noopener">Instagram @high_n_luxury</a>
+   <a href="https://www.youtube.com/@ThePantherClothing" target="_blank" rel="noopener">YouTube</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <div class="mark" aria-hidden="true">The Panther</div>
+  <div class="fl"><span>© The Panther Clothing, Delhi. Concept website designed by Kavimir.</span><span>Prices, sizes and stock are confirmed by the store on WhatsApp.</span></div>
+ </div>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="list" id="list" aria-label="My list" aria-hidden="true">
+ <div class="lh"><h3 class="disp">My list</h3><button id="closeList" aria-label="Close list">×</button></div>
+ <div class="lb" id="lb"></div>
+ <div class="lf">
+  <label for="st" style="font-weight:700;font-size:.85rem">Send to which store?</label>
+  <select id="st"><option value="917303036707">Chhatarpur · 73030 36707</option><option value="918800895059">Lajpat Nagar · 88008 95059</option></select>
+  <input id="nm" placeholder="Your name (optional)" autocomplete="name">
+  <button class="btn lime" id="send" style="justify-content:center;background:var(--ink);color:#fff">Send list on WhatsApp →</button>
+  <p>Opens WhatsApp with your list written out. Nothing is paid or booked here.</p>
+ </div>
+</aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const CATS={
+ jackets:{n:'Jackets',c:'#FF6A13',d:'v-jackets',img:'varsity'},
+ blazers:{n:'Blazers',c:'#7A3CFF',d:'',img:'velvet-blazer',w:1},
+ knit:{t:'Knit',n:'Knitwear & sweats',c:'#FF2E8B',img:'leopard'},
+ shirts:{t:'Shirts',n:'Shirts, polos & tees',c:'#C8FF2D',img:'embroidered-shirt'},
+ denim:{t:'Denim',n:'Denim & trousers',c:'#2B59FF',img:'sketch-jeans',w:1},
+ watches:{n:'Watches',c:'#FFD60A',img:'watches'}
+};
+const SZ=['S','M','L','XL','XXL'],WZ=['30','32','34','36','38'];
+const P=[
+ {id:'varsity',n:'Racing varsity jacket',c:'jackets'},
+ {id:'white-jacket',n:'White quilted jacket',c:'jackets'},
+ {id:'velvet-blazer',n:'Velvet evening blazer',c:'blazers'},
+ {id:'navy-blazer',n:'Navy piped blazer',c:'blazers'},
+ {id:'leopard',n:'Leopard knit sweatshirt',c:'knit'},
+ {id:'red-sweater',n:'Crimson crew sweater',c:'knit'},
+ {id:'tiedye-hoodie',n:'Tie-dye zip hoodie',c:'knit'},
+ {id:'ivory-polo',n:'Ivory button polo',c:'shirts'},
+ {id:'embroidered-shirt',n:'Embroidered ivory shirt',c:'shirts'},
+ {id:'navy-shirt',n:'Navy button-down shirt',c:'shirts'},
+ {id:'plum-shirt',n:'Plum dress shirt',c:'shirts'},
+ {id:'black-tee',n:'Black tee, orange piping',c:'shirts'},
+ {id:'stonewash',n:'Stonewash heavy-stitch jeans',c:'denim',z:WZ},
+ {id:'redstitch',n:'Red-stitch dark denim',c:'denim',z:WZ},
+ {id:'sketch-jeans',n:'Hand-sketch print jeans',c:'denim',z:WZ},
+ {id:'cord-pants',n:'Black corduroy trousers',c:'denim',z:WZ},
+ {id:'wide-trousers',n:'Wide-leg chocolate trousers',c:'denim',z:WZ},
+ {id:'watches',n:'Watch case, ask for models',c:'watches',z:['—']}
+];
+const $=s=>document.querySelector(s);
+let list=JSON.parse(localStorage.getItem('pc_list')||'[]'),cur='all';
+
+/* tiles */
+const tiles=$('#tiles');
+Object.entries(CATS).forEach(([k,v])=>{
+ const n=P.filter(p=>p.c===k).length;
+ const b=document.createElement('button');b.className='tile'+(v.w?' w':'');b.style.background=v.c;b.dataset.k=k;
+ b.innerHTML=`<h3 class="disp">${v.n}</h3><small>${n} piece${n>1?'s':''} on the list</small><img src="img/${v.img}.jpg" alt="" loading="lazy">`;
+ b.onclick=()=>{setCat(k);$('#shop').scrollIntoView({behavior:'smooth'})};tiles.appendChild(b);
+});
+/* chips */
+const chips=$('#chips');
+function drawChips(){chips.innerHTML='';[['all','All']].concat(Object.entries(CATS).map(([k,v])=>[k,v.n])).forEach(([k,l])=>{const b=document.createElement('button');b.className='chip'+(cur===k?' on':'');b.textContent=l;b.setAttribute('role','tab');b.setAttribute('aria-selected',cur===k);b.onclick=()=>setCat(k);chips.appendChild(b)})}
+function setCat(k){cur=k;drawChips();drawGrid()}
+function drawGrid(){
+ const g=$('#pgrid');g.innerHTML='';
+ P.filter(p=>cur==='all'||p.c===cur).forEach(p=>{
+  const cat=CATS[p.c],z=p.z||SZ;
+  const el=document.createElement('article');el.className='card';
+  el.innerHTML=`<div class="im"><img src="img/${p.id}.jpg" alt="${p.n}" loading="lazy"><span class="tag" style="background:${cat.c};color:${cat.w?'#fff':'#0A0A0B'}">${cat.t||cat.n}</span></div><h3>${p.n}</h3><div class="pr">Imported · Price on WhatsApp</div><div class="row"><select aria-label="Size for ${p.n}">${z.map(s=>`<option>${s}</option>`).join('')}</select><button class="add">Add to list</button></div>`;
+  const btn=el.querySelector('.add'),sel=el.querySelector('select');
+  btn.onclick=()=>{add(p.id,sel.value);btn.textContent='Added ✓';btn.classList.add('done');setTimeout(()=>{btn.textContent='Add to list';btn.classList.remove('done')},1300)};
+  g.appendChild(el);
+ });
+}
+/* list */
+const save=()=>{localStorage.setItem('pc_list',JSON.stringify(list));$('#cnt').textContent=list.reduce((a,b)=>a+b.q,0);drawList()};
+function add(id,sz){const f=list.find(i=>i.id===id&&i.sz===sz);f?f.q++:list.push({id,sz,q:1});save();toast('Added to your list')}
+function drawList(){
+ const lb=$('#lb');
+ if(!list.length){lb.innerHTML='<p class="empty">Your list is empty.<br>Add pieces from the shop and send them in one go.</p>';return}
+ lb.innerHTML=list.map((i,x)=>{const p=P.find(p=>p.id===i.id);return `<div class="li"><img src="img/${p.id}.jpg" alt=""><div><b>${p.n}</b><small>Size ${i.sz}</small></div><div class="q"><button data-x="${x}" data-d="-1" aria-label="Less">−</button><b>${i.q}</b><button data-x="${x}" data-d="1" aria-label="More">+</button></div></div>`}).join('');
+ lb.querySelectorAll('button').forEach(b=>b.onclick=()=>{const it=list[+b.dataset.x];it.q+=+b.dataset.d;if(it.q<1)list.splice(+b.dataset.x,1);save()});
+}
+function openList(o){$('#list').classList.toggle('open',o);$('#scrim').classList.toggle('open',o);$('#list').setAttribute('aria-hidden',!o)}
+$('#openList').onclick=()=>openList(true);$('#closeList').onclick=()=>openList(false);$('#scrim').onclick=()=>{openList(false)};
+$('#send').onclick=()=>{
+ if(!list.length){toast('Add something first');return}
+ const nm=$('#nm').value.trim();
+ let t=`Hi The Panther, ${nm?'this is '+nm+'. ':''}I would like to ask about these pieces:\n`;
+ list.forEach(i=>{const p=P.find(p=>p.id===i.id);t+=`- ${p.n}, size ${i.sz}, qty ${i.q}\n`});
+ t+='\nPlease share price, stock and delivery. (Sent from the website concept)';
+ window.open('https://wa.me/'+$('#st').value+'?text='+encodeURIComponent(t),'_blank');
+};
+$('#wf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
+ const t=`Hi The Panther, this is ${f.get('n')} from ${f.get('c')}. I run a shop and want wholesale ${f.get('t')} (about ${f.get('q')} pieces). Please share what is available.`;
+ window.open('https://wa.me/917303036707?text='+encodeURIComponent(t),'_blank')};
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)}
+/* menu */
+const dr=$('#drawer');$('#menuBtn').onclick=()=>dr.classList.add('open');$('#closeMenu').onclick=()=>dr.classList.remove('open');dr.querySelectorAll('a').forEach(a=>a.onclick=()=>dr.classList.remove('open'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){openList(false);dr.classList.remove('open')}});
+/* reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+drawChips();drawGrid();save();
+</script>
+</body>
+</html>
