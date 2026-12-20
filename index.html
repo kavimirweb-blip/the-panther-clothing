@@ -8,267 +8,7 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
-<style>
-/* Brief — imported menswear, two Delhi stores, retail + wholesale. Calm, white, confident.
-   One idea: walk the store. A full-screen slideshow of the racks, then clean editorial sections. */
-:root{--ink:#111110;--white:#fff;--stone:#efece6;--line:#e3e0d9;--mute:#6b6862;--soft:#9b978f;--char:#151412;
---serif:'Instrument Serif','Times New Roman',serif;--sans:'DM Sans',system-ui,sans-serif}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:var(--sans);font-weight:300;background:var(--white);color:var(--ink);line-height:1.65;overflow-x:hidden}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-.wrap{width:min(1320px,100% - 80px);margin-inline:auto}
-.eyebrow{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);font-weight:400}
-h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.01em}
-h1 em,h2 em,h3 em{font-style:italic}
-.btn{display:inline-flex;align-items:center;gap:.7rem;padding:1rem 1.8rem;border-radius:100px;font-size:.84rem;font-weight:500;letter-spacing:.02em;border:1px solid currentColor;transition:background .3s,color .3s,border-color .3s}
-.btn.fill{background:var(--ink);color:var(--white);border-color:var(--ink)}
-.btn.fill:hover{background:transparent;color:var(--ink)}
-.btn.white{background:var(--white);color:var(--ink);border-color:var(--white)}
-.btn.white:hover{background:transparent;color:var(--white)}
-.btn.ghost:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
-.btn.ghostw:hover{background:var(--white);color:var(--ink);border-color:var(--white)}
-.link{font-size:.84rem;font-weight:500;border-bottom:1px solid currentColor;padding-bottom:2px;display:inline-block}
-
-/* header: overlays the hero, turns white on scroll */
-.note-bar{position:absolute;top:0;left:0;right:0;z-index:61;text-align:center;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.85);padding:.7rem 1rem;border-bottom:1px solid rgba(255,255,255,.18)}
-header{position:fixed;top:0;left:0;right:0;z-index:60;color:#fff;transition:background .35s,color .35s,box-shadow .35s,transform .35s}
-header .in{display:flex;align-items:center;justify-content:space-between;height:78px;padding-top:30px;transition:padding .3s,height .3s}
-header.solid{background:rgba(255,255,255,.96);backdrop-filter:blur(10px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
-header.solid .in{padding-top:0;height:68px}
-header.solid~.note-bar{opacity:0}
-.logo{font-family:var(--serif);font-size:1.9rem;line-height:1;letter-spacing:.01em;display:flex;align-items:baseline;gap:.5rem}
-.logo small{font-family:var(--sans);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
-nav.main{display:flex;gap:2.2rem;font-size:.86rem;font-weight:400}
-nav.main a{position:relative;opacity:.88;transition:opacity .2s}
-nav.main a:hover{opacity:1}
-nav.main a::after{content:"";position:absolute;left:0;right:100%;bottom:-4px;height:1px;background:currentColor;transition:right .3s}
-nav.main a:hover::after{right:0}
-.hacts{display:flex;gap:1rem;align-items:center}
-.bag{display:flex;align-items:center;gap:.55rem;font-size:.84rem;font-weight:500;padding:.55rem 1.1rem;border:1px solid currentColor;border-radius:100px;transition:.25s}
-.bag:hover{background:currentColor}
-.bag:hover span,.bag:hover b{color:var(--ink)}
-header.solid .bag:hover span,header.solid .bag:hover b{color:#fff}
-.bag b{font-weight:500}
-.burger{display:none;width:44px;height:44px;flex-direction:column;justify-content:center;align-items:flex-end;gap:6px}
-.burger i{display:block;width:24px;height:1.5px;background:currentColor}.burger i+i{width:16px}
-.drawer{position:fixed;inset:0;background:var(--char);color:#fff;z-index:90;transform:translateX(100%);transition:transform .5s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;justify-content:center;padding:0 2.2rem;gap:.9rem;font-family:var(--serif);font-size:2.8rem}
-.drawer.open{transform:none}
-.drawer a{line-height:1.15}
-.drawer .x{position:absolute;top:1rem;right:1rem;width:44px;height:44px;font-size:2rem;font-family:var(--sans);font-weight:200}
-
-/* hero slideshow */
-.hero{position:relative;height:100svh;min-height:600px;background:var(--char);overflow:hidden;color:#fff}
-.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease;z-index:1}
-.slide.on{opacity:1;z-index:2}
-.slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.02)}
-.slide.on img{animation:kb 9s ease-out forwards}
-@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.1)}}
-.hero::after{content:"";position:absolute;inset:0;z-index:3;background:linear-gradient(to top,rgba(10,10,9,.72),rgba(10,10,9,.08) 55%),linear-gradient(to right,rgba(10,10,9,.45),transparent 60%);pointer-events:none}
-.hero .copy{position:absolute;z-index:4;left:0;right:0;bottom:0;padding-bottom:6.5rem}
-.hero h1{font-size:clamp(3rem,6.6vw,6.8rem);max-width:16ch;margin:.9rem 0 2rem}
-.hero .eyebrow{color:rgba(255,255,255,.8)}
-.hero .row{display:flex;gap:.9rem;flex-wrap:wrap}
-.hbar{position:absolute;z-index:5;left:0;right:0;bottom:0;border-top:1px solid rgba(255,255,255,.22)}
-.hbar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:1.5rem}
-.cap{font-size:.84rem;display:flex;gap:1rem;align-items:center;min-width:0}
-.cap b{font-weight:500;font-variant-numeric:tabular-nums}
-.cap span{opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dots{display:flex;gap:8px;flex:1;max-width:320px}
-.dots button{flex:1;height:22px;position:relative}
-.dots button::before,.dots button::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:rgba(255,255,255,.3)}
-.dots button::after{background:#fff;transform-origin:left;transform:scaleX(0)}
-.dots button.on::after{animation:fill var(--dur,5.5s) linear forwards}
-.dots button.done::after{transform:scaleX(1)}
-@keyframes fill{to{transform:scaleX(1)}}
-.hero.paused .dots button.on::after{animation-play-state:paused}
-.arrows{display:flex;gap:.6rem}
-.arrows button{width:42px;height:42px;border:1px solid rgba(255,255,255,.5);border-radius:50%;display:grid;place-items:center;transition:.25s}
-.arrows button:hover{background:#fff;color:var(--ink)}
-.arrows svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.4}
-
-/* statement */
-.state{padding:8rem 0 7rem}
-.state .grid{display:grid;grid-template-columns:1fr 1.5fr;gap:5rem;align-items:start}
-.state h2{font-size:clamp(2rem,4.2vw,3.8rem)}
-.state .r p{font-size:1.15rem;color:var(--mute);max-width:36rem;margin-bottom:1.8rem}
-.nums{display:flex;gap:3.5rem;margin:2.4rem 0 2rem;flex-wrap:wrap}
-.nums b{display:block;font-family:var(--serif);font-weight:400;font-size:2.8rem;line-height:1}
-.nums span{font-size:.8rem;color:var(--soft)}
-
-/* trending carousel */
-.trend{padding:0 0 8rem}
-.sh{display:flex;justify-content:space-between;align-items:flex-end;gap:2rem;margin-bottom:2.4rem;flex-wrap:wrap}
-.sh h2{font-size:clamp(2.2rem,4vw,3.6rem)}
-.sh .eyebrow{display:block;margin-bottom:.7rem}
-.tctl{display:flex;gap:.6rem}
-.tctl button{width:46px;height:46px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;transition:.25s}
-.tctl button:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-.tctl svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.4}
-.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 max(40px,calc((100vw - 1320px)/2));scroll-padding-left:max(40px,calc((100vw - 1320px)/2))}
-.track::-webkit-scrollbar{display:none}
-.tt{flex:0 0 clamp(250px,26vw,360px);scroll-snap-align:start;display:block}
-.tt .im{aspect-ratio:4/5;overflow:hidden;background:var(--stone);position:relative}
-.tt .im img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
-.tt:hover .im img{transform:scale(1.05)}
-.tt .no{position:absolute;left:14px;top:12px;font-family:var(--serif);font-size:1.4rem;color:#fff;text-shadow:0 1px 8px rgba(0,0,0,.35)}
-.tt h3{font-size:1.45rem;margin-top:1rem}
-.tt span{font-size:.8rem;color:var(--soft)}
-
-/* collections list */
-.cols{background:var(--stone);padding:8rem 0}
-.cgrid{display:grid;grid-template-columns:1.2fr .8fr;gap:5rem;align-items:start}
-.crow{display:grid;grid-template-columns:56px 1fr auto;align-items:baseline;gap:1rem;padding:1.7rem 0;border-top:1px solid #d7d3ca;transition:padding .35s,color .3s;cursor:pointer;width:100%;text-align:left}
-.crow:last-child{border-bottom:1px solid #d7d3ca}
-.crow .n{font-size:.8rem;color:var(--soft)}
-.crow h3{font-size:clamp(2rem,3.6vw,3.2rem);transition:transform .35s}
-.crow small{font-size:.8rem;color:var(--soft)}
-.crow:hover,.crow.on{padding-left:.8rem}
-.crow:hover h3,.crow.on h3{font-style:italic}
-.cprev{position:sticky;top:110px;aspect-ratio:4/5;overflow:hidden;background:#ddd9d0}
-.cprev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}
-.cprev img.on{opacity:1}
-
-/* shop */
-.shop{padding:8rem 0 7rem}
-.shopgrid{display:grid;grid-template-columns:210px 1fr;gap:4rem}
-.shopgrid>*{min-width:0}
-.side{position:sticky;top:96px;align-self:start}
-.side h4{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);font-weight:400;margin-bottom:1rem}
-.side button{display:flex;justify-content:space-between;width:100%;padding:.62rem 0;border-bottom:1px solid var(--line);font-size:.95rem;color:var(--mute);text-align:left;transition:color .2s}
-.side button:hover,.side button.on{color:var(--ink)}
-.side button.on{font-weight:500}
-.side button small{font-size:.74rem;color:var(--soft)}
-.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:44px 22px}
-.card .im{aspect-ratio:4/5;overflow:hidden;background:var(--stone)}
-.card .im img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
-.card:hover .im img{transform:scale(1.04)}
-.card h3{font-size:1.35rem;margin-top:.9rem}
-.card .pr{font-size:.8rem;color:var(--soft);margin:.1rem 0 .9rem}
-.card .row{display:flex;gap:.6rem;align-items:center}
-.card select{border:1px solid var(--line);border-radius:100px;background:#fff;padding:.5rem .8rem;font:400 .82rem var(--sans);color:var(--ink)}
-.card .add{margin-left:auto;font-size:.8rem;font-weight:500;padding:.55rem 1.1rem;border-radius:100px;background:var(--ink);color:#fff;border:1px solid var(--ink);transition:.25s}
-.card .add:hover{background:transparent;color:var(--ink)}
-.fine{margin-top:3.2rem;font-size:.85rem;color:var(--soft);max-width:46rem}
-.mtabs{display:none}
-
-/* wholesale */
-.whole{background:var(--char);color:#fff;padding:8rem 0}
-.whole .grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center}
-.whole h2{font-size:clamp(2.4rem,4.6vw,4.4rem);margin:1rem 0 1.4rem}
-.whole .eyebrow{color:#9b978f}
-.whole p{color:#b9b5ad;max-width:30rem}
-.whole ul{list-style:none;margin-top:1.6rem;display:grid;gap:.5rem}
-.whole li::before{content:"";display:inline-block;width:18px;height:1px;background:#9b978f;margin-right:.9rem;vertical-align:middle}
-form.f{display:grid;gap:1.6rem}
-form.f label{display:grid;gap:.3rem;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:#9b978f;font-weight:400}
-form.f input,form.f select{background:transparent;border:0;border-bottom:1px solid #4a4741;padding:.6rem 0;font:300 1.1rem var(--sans);color:#fff;border-radius:0}
-form.f select option{color:#111}
-form.f input:focus,form.f select:focus{outline:0;border-color:#fff}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
-form.f .btn{justify-self:start}
-
-/* videos */
-.vids{padding:8rem 0}
-.vgrid{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto auto;gap:24px}
-.v{display:block}
-.v.big{grid-row:span 2}
-.v .th{position:relative;overflow:hidden;background:var(--stone);aspect-ratio:16/9}
-.v.big .th{aspect-ratio:auto;height:calc(100% - 4.4rem);min-height:380px}
-.v .th img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
-.v:hover .th img{transform:scale(1.04)}
-.v .th::after{content:"";position:absolute;left:18px;bottom:18px;width:52px;height:52px;border-radius:50%;background:#fff no-repeat 56% center/14px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 12'%3E%3Cpath fill='%23111' d='M0 0l10 6-10 6z'/%3E%3C/svg%3E")}
-.v h3{font-size:1.5rem;margin-top:.9rem}
-.v span{font-size:.8rem;color:var(--soft)}
-.vsmall{display:grid;gap:24px}
-
-/* stores */
-.stores{background:var(--stone);padding:8rem 0}
-.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:2.6rem}
-.store{background:var(--white);padding:2.6rem;display:flex;flex-direction:column;gap:.7rem}
-.store h3{font-size:2.6rem}
-.store address{font-style:normal;color:var(--mute);max-width:24rem}
-.store .tel{font-size:1.1rem;font-weight:500}
-.store .tbc{font-size:.8rem;color:var(--soft)}
-.store .acts{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.1rem}
-.follow{display:flex;gap:1.8rem;flex-wrap:wrap;margin-top:2.4rem}
-
-footer{background:var(--char);color:#fff;padding:5rem 0 2rem;overflow:hidden}
-.fmark{font-family:var(--serif);font-size:clamp(4rem,17vw,16rem);line-height:.8;letter-spacing:-.02em;color:#fff;opacity:.95;white-space:nowrap;margin:0 0 2.4rem -.04em}
-.fl{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap;border-top:1px solid #34322e;padding-top:1.4rem;font-size:.8rem;color:#9b978f}
-.fl nav{display:flex;gap:1.6rem;flex-wrap:wrap}
-.fl a:hover{color:#fff}
-
-.wa{position:fixed;right:22px;bottom:22px;z-index:40;display:flex;align-items:center;gap:.6rem;background:var(--ink);color:#fff;border-radius:100px;padding:.85rem 1.3rem .85rem 1rem;font-size:.84rem;font-weight:500;box-shadow:0 10px 30px rgba(0,0,0,.28);transition:transform .25s}
-.wa:hover{transform:translateY(-3px)}
-.wa svg{width:20px;height:20px;fill:#fff}
-
-/* list drawer */
-.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:95;opacity:0;pointer-events:none;transition:.3s}
-.scrim.open{opacity:1;pointer-events:auto}
-.list{position:fixed;inset:0 0 0 auto;width:min(94vw,440px);background:var(--white);color:var(--ink);z-index:100;transform:translateX(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
-.list.open{transform:none}
-.list .lh{display:flex;justify-content:space-between;align-items:center;padding:1.3rem 1.6rem;border-bottom:1px solid var(--line)}
-.list .lh h3{font-size:1.9rem}
-.list .lh button{width:44px;height:44px;font-size:1.7rem;font-weight:200}
-.list .lb{flex:1;overflow:auto;padding:.4rem 1.6rem}
-.li{display:grid;grid-template-columns:64px 1fr auto;gap:1rem;align-items:center;padding:1rem 0;border-bottom:1px solid var(--line)}
-.li img{width:64px;height:80px;object-fit:cover}
-.li b{display:block;font-family:var(--serif);font-weight:400;font-size:1.15rem}
-.li small{color:var(--soft);font-size:.78rem}
-.q{display:flex;align-items:center;gap:.6rem;font-size:.9rem}
-.q button{width:28px;height:28px;border:1px solid var(--line);border-radius:50%;font-size:1rem}
-.q button:hover{border-color:var(--ink)}
-.empty{padding:4rem 0;text-align:center;color:var(--soft)}
-.list .lf{padding:1.3rem 1.6rem 1.6rem;border-top:1px solid var(--line);display:grid;gap:.9rem}
-.list .lf select,.list .lf input{border:0;border-bottom:1px solid var(--line);padding:.6rem 0;font:300 1rem var(--sans);background:transparent;border-radius:0}
-.list .lf select:focus,.list .lf input:focus{outline:0;border-color:var(--ink)}
-.list .lf .btn{justify-content:center}
-.list .lf p{font-size:.78rem;color:var(--soft)}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:#fff;font-size:.82rem;padding:.8rem 1.4rem;border-radius:100px;z-index:120;transition:transform .4s}
-.toast.on{transform:translate(-50%,0)}
-
-.rv{opacity:0;transform:translateY(24px);transition:opacity 1s,transform 1s cubic-bezier(.2,.8,.2,1)}
-.rv.in{opacity:1;transform:none}
-
-@media(max-width:1100px){
- nav.main,.hacts .hide-m{display:none}.burger{display:flex}
- .state .grid,.cgrid,.whole .grid{grid-template-columns:1fr;gap:3rem}
- .cprev{display:none}
- .shopgrid{grid-template-columns:1fr;gap:1.6rem}
- .side{display:none}
- .mtabs{display:flex;gap:.6rem;overflow-x:auto;scrollbar-width:none;margin-bottom:2rem}
- .mtabs button{flex:none;padding:.55rem 1.1rem;border:1px solid var(--line);border-radius:100px;font-size:.85rem;color:var(--mute)}
- .mtabs button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
- .pgrid{grid-template-columns:repeat(3,1fr)}
- .vgrid{grid-template-columns:1fr}.v.big{grid-row:auto}.v.big .th{height:auto;aspect-ratio:16/9;min-height:0}
- .vsmall{grid-template-columns:1fr 1fr}
-}
-@media(max-width:700px){
- .wrap{width:calc(100% - 36px)}
- .track{padding:0 18px;scroll-padding-left:18px}
- .note-bar{font-size:.6rem;padding:.55rem .8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- header .in{height:64px;padding-top:30px}
- .logo{font-size:1.55rem}.logo small{display:none}
- .bag span{display:none}.bag{padding:.5rem .8rem}
- .hero .copy{padding-bottom:5.5rem}.hero h1{font-size:3.1rem}
- .hbar .wrap{height:58px}.cap span{display:none}.arrows{display:none}.dots{max-width:none}
- .state,.cols,.shop,.whole,.vids,.stores{padding:4.8rem 0}.trend{padding-bottom:4.8rem}
- .state .grid{gap:1.6rem}
- .crow{grid-template-columns:34px 1fr}.crow small{display:none}
- .pgrid{grid-template-columns:1fr 1fr;gap:30px 12px}
- .card h3{font-size:1.1rem}
- .card .row{flex-wrap:wrap}
- .vsmall{grid-template-columns:1fr}
- .two{grid-template-columns:1fr}
- .sgrid{grid-template-columns:1fr}.store{padding:1.8rem}
- .wa span{display:none}.wa{padding:.9rem}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
-</style>
+<link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
 
@@ -276,10 +16,8 @@ footer{background:var(--char);color:#fff;padding:5rem 0 2rem;overflow:hidden}
 
 <header id="hd">
  <div class="wrap in">
-  <a href="#top" class="logo" aria-label="The Panther Clothing">The Panther <small>Clothing · Delhi</small></a>
-  <nav class="main" aria-label="Main">
-   <a href="#trending">Trending</a><a href="#collections">Collections</a><a href="#shop">All pieces</a><a href="#wholesale">Wholesale</a><a href="#videos">Store tours</a><a href="#stores">Visit</a>
-  </nav>
+  <a href="index.html" class="logo" aria-label="The Panther Clothing, home">The Panther <small>Clothing · Delhi</small></a>
+  <nav class="main" aria-label="Main"><a href="index.html" class="cur">Home</a><a href="shop.html">Shop</a><a href="wholesale.html">Wholesale</a><a href="tours.html">Store tours</a><a href="visit.html">Visit</a></nav>
   <div class="hacts">
    <button class="bag" id="openList" aria-label="Open my list"><span>My list</span><b id="cnt">0</b></button>
    <button class="burger" id="menuBtn" aria-label="Open menu"><i></i><i></i></button>
@@ -289,7 +27,7 @@ footer{background:var(--char);color:#fff;padding:5rem 0 2rem;overflow:hidden}
 
 <aside class="drawer" id="drawer" aria-label="Menu">
  <button class="x" id="closeMenu" aria-label="Close menu">×</button>
- <a href="#trending">Trending</a><a href="#collections">Collections</a><a href="#shop">All pieces</a><a href="#wholesale">Wholesale</a><a href="#videos">Store tours</a><a href="#stores">Visit</a>
+ <a href="index.html" class="cur">Home</a><a href="shop.html">Shop</a><a href="wholesale.html">Wholesale</a><a href="tours.html">Store tours</a><a href="visit.html">Visit</a>
 </aside>
 
 <main id="top">
@@ -302,7 +40,7 @@ footer{background:var(--char);color:#fff;padding:5rem 0 2rem;overflow:hidden}
  <div class="copy"><div class="wrap">
   <span class="eyebrow">Imported menswear · Chhatarpur & Lajpat Nagar, Delhi</span>
   <h1>Trend follow nahi. <em>Trend set hota hai yahan.</em></h1>
-  <div class="row"><a class="btn white" href="#trending">Shop trending</a><a class="btn ghostw" href="#stores">Visit the store</a></div>
+  <div class="row"><a class="btn white" href="#trending">Shop trending</a><a class="btn ghostw" href="visit.html">Visit the store</a></div>
  </div></div>
  <div class="hbar"><div class="wrap">
   <div class="cap"><b id="cn">01 / 05</b><span id="ct">Jackets</span></div>
@@ -311,115 +49,20 @@ footer{background:var(--char);color:#fff;padding:5rem 0 2rem;overflow:hidden}
  </div></div>
 </section>
 
-<section class="state">
- <div class="wrap grid">
-  <h2 class="rv">Walk in, and the racks go <em>floor to ceiling.</em></h2>
-  <div class="r rv">
-   <p>The Panther is an imported menswear store with two locations in Delhi. Jackets, blazers, knitwear, shirts, denim and watches, for retail and wholesale buyers. Choose your pieces here, send the list on WhatsApp, and the store replies with price, size and stock.</p>
-   <div class="nums"><div><b>2</b><span>stores in Delhi</span></div><div><b>57</b><span>store-tour videos</span></div><div><b>365K+</b><span>views on YouTube</span></div></div>
-   <a class="link" href="#shop">Browse all pieces</a>
-  </div>
- </div>
-</section>
-
 <section class="trend" id="trending">
  <div class="wrap"><div class="sh rv"><div><span class="eyebrow">Trending now</span><h2>What everyone is <em>asking for</em></h2></div>
   <div class="tctl"><button id="tp" aria-label="Scroll left"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button id="tn" aria-label="Scroll right"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div>
  <div class="track" id="track"></div>
 </section>
 
-<section class="cols" id="collections">
- <div class="wrap">
-  <div class="sh rv"><div><span class="eyebrow">Collections</span><h2>Shop the <em>racks</em></h2></div></div>
-  <div class="cgrid">
-   <div class="rv" id="clist"></div>
-   <div class="cprev" id="cprev" aria-hidden="true"></div>
-  </div>
- </div>
-</section>
+<div class="homeend"><a class="btn fill" href="shop.html">Browse all pieces</a></div>
 
-<section class="shop" id="shop">
- <div class="wrap">
-  <div class="sh rv"><div><span class="eyebrow">All pieces</span><h2>Choose, <em>then message</em></h2></div></div>
-  <div class="shopgrid">
-   <aside class="side" id="side" aria-label="Filter"></aside>
-   <div>
-    <div class="mtabs" id="mtabs"></div>
-    <div class="pgrid" id="pgrid"></div>
-    <p class="fine">Photos are frames from The Panther Clothing's own YouTube videos, so stock rotates. Sizes are a starting point; availability and price are confirmed by the store on chat.</p>
-   </div>
-  </div>
- </div>
-</section>
-
-<section class="whole" id="wholesale">
- <div class="wrap grid">
-  <div class="rv">
-   <span class="eyebrow">Wholesale</span>
-   <h2>Buying for <em>a shop?</em></h2>
-   <p>The Panther sells wholesale as well as retail. Tell them what you stock and roughly how many pieces, and they will reply with what is available.</p>
-   <ul><li>Shirts and T-shirts</li><li>Jeans and trousers</li><li>Jackets, sweatshirts and winter wear</li></ul>
-  </div>
-  <form class="f rv" id="wf">
-   <label>Your name<input name="n" required autocomplete="name"></label>
-   <div class="two">
-    <label>City<input name="c" required autocomplete="address-level2"></label>
-    <label>Pieces you need<select name="q"><option>20–50</option><option>50–100</option><option>100–300</option><option>300+</option></select></label>
-   </div>
-   <label>What do you stock?<select name="t"><option>Shirts</option><option>T-shirts</option><option>Jeans & trousers</option><option>Jackets & winter wear</option><option>Mixed</option></select></label>
-   <button class="btn white" type="submit">Send on WhatsApp</button>
-  </form>
- </div>
-</section>
-
-<section class="vids" id="videos">
- <div class="wrap">
-  <div class="sh rv"><div><span class="eyebrow">On YouTube</span><h2>Store <em>tours</em></h2></div><a class="link" href="https://www.youtube.com/@ThePantherClothing" target="_blank" rel="noopener">All 57 videos</a></div>
-  <div class="vgrid rv">
-   <a class="v big" href="https://www.youtube.com/watch?v=UgA4jmIAb6k" target="_blank" rel="noopener"><div class="th"><img src="img/v-blazers.jpg" alt="" loading="lazy"></div><h3>Imported blazers</h3><span>39K views · 14 min</span></a>
-   <div class="vsmall">
-    <a class="v" href="https://www.youtube.com/watch?v=Byb6RLhIKrk" target="_blank" rel="noopener"><div class="th"><img src="img/v-leather.jpg" alt="" loading="lazy"></div><h3>Premium and leather jackets</h3><span>28K views · 31 min</span></a>
-    <a class="v" href="https://www.youtube.com/watch?v=hZspBMK__Co" target="_blank" rel="noopener"><div class="th"><img src="img/v-shirts.jpg" alt="" loading="lazy"></div><h3>Imported shirts and denim shirts</h3><span>26K views · 17 min</span></a>
-   </div>
-  </div>
- </div>
-</section>
-
-<section class="stores" id="stores">
- <div class="wrap">
-  <div class="rv"><span class="eyebrow">Visit</span><h2 style="font-size:clamp(2.2rem,4vw,3.6rem);margin-top:.7rem">Two stores in <em>Delhi</em></h2></div>
-  <div class="sgrid rv">
-   <article class="store">
-    <span class="eyebrow">Store one</span>
-    <h3>Chhatarpur</h3>
-    <address>B192 Shop, Black Panther, Street Number 6, Chhatarpur Enclave Phase 2, New Delhi</address>
-    <a class="tel" href="tel:+917303036707">73030 36707</a>
-    <span class="tbc">Opening hours to be confirmed</span>
-    <div class="acts"><a class="btn fill" href="https://maps.app.goo.gl/jBQADGnwoiKfPbSg9" target="_blank" rel="noopener">Directions</a><a class="btn ghost" href="https://wa.me/917303036707" target="_blank" rel="noopener">WhatsApp</a></div>
-   </article>
-   <article class="store">
-    <span class="eyebrow">Store two</span>
-    <h3>Lajpat Nagar</h3>
-    <address>Amar Colony, Lajpat Nagar – 4, New Delhi</address>
-    <a class="tel" href="tel:+918800895059">88008 95059</a>
-    <span class="tbc">Opening hours to be confirmed</span>
-    <div class="acts"><a class="btn fill" href="https://www.google.com/maps/search/?api=1&query=The+Panther+Clothing+Amar+Colony+Lajpat+Nagar+4+New+Delhi" target="_blank" rel="noopener">Directions</a><a class="btn ghost" href="https://wa.me/918800895059" target="_blank" rel="noopener">WhatsApp</a></div>
-   </article>
-  </div>
-  <div class="follow rv">
-   <a class="link" href="https://chat.whatsapp.com/GoJS29cuqevL8EddqBtpdO" target="_blank" rel="noopener">WhatsApp community</a>
-   <a class="link" href="https://www.instagram.com/thepantherdelhi/" target="_blank" rel="noopener">Instagram</a>
-   <a class="link" href="https://www.instagram.com/high_n_luxury/" target="_blank" rel="noopener">Instagram · Chhatarpur</a>
-   <a class="link" href="https://www.youtube.com/@ThePantherClothing" target="_blank" rel="noopener">YouTube</a>
-  </div>
- </div>
-</section>
 </main>
 
 <footer>
  <div class="wrap">
   <div class="fmark" aria-hidden="true">The Panther</div>
-  <div class="fl"><nav><a href="#trending">Trending</a><a href="#shop">All pieces</a><a href="#wholesale">Wholesale</a><a href="#videos">Store tours</a><a href="#stores">Visit</a></nav><span>© The Panther Clothing, Delhi · Concept website by Kavimir · Price, size and stock confirmed by the store on WhatsApp</span></div>
+  <div class="fl"><nav><a href="index.html" class="cur">Home</a><a href="shop.html">Shop</a><a href="wholesale.html">Wholesale</a><a href="tours.html">Store tours</a><a href="visit.html">Visit</a></nav><span>© The Panther Clothing, Delhi · Concept website by Kavimir · Price, size and stock confirmed by the store on WhatsApp</span></div>
  </div>
 </footer>
 
@@ -437,115 +80,6 @@ footer{background:var(--char);color:#fff;padding:5rem 0 2rem;overflow:hidden}
  </div>
 </aside>
 <div class="toast" id="toast" role="status"></div>
-
-<script>
-const CATS={jackets:'Jackets & blazers',knit:'Knitwear & sweats',shirts:'Shirts, polos & tees',denim:'Denim & trousers',watches:'Watches'};
-const SZ=['S','M','L','XL','XXL'],WZ=['30','32','34','36','38'];
-const P=[
- {id:'varsity',n:'Racing varsity jacket',c:'jackets',t:1},
- {id:'white-jacket',n:'White quilted jacket',c:'jackets'},
- {id:'velvet-blazer',n:'Velvet evening blazer',c:'jackets',t:1},
- {id:'navy-blazer',n:'Navy piped blazer',c:'jackets'},
- {id:'leopard',n:'Leopard knit sweatshirt',c:'knit',t:1},
- {id:'red-sweater',n:'Crimson crew sweater',c:'knit'},
- {id:'tiedye-hoodie',n:'Tie-dye zip hoodie',c:'knit'},
- {id:'ivory-polo',n:'Ivory button polo',c:'shirts'},
- {id:'embroidered-shirt',n:'Embroidered ivory shirt',c:'shirts',t:1},
- {id:'navy-shirt',n:'Navy button-down shirt',c:'shirts'},
- {id:'plum-shirt',n:'Plum dress shirt',c:'shirts'},
- {id:'black-tee',n:'Black tee, orange piping',c:'shirts'},
- {id:'stonewash',n:'Stonewash heavy-stitch jeans',c:'denim',z:WZ},
- {id:'redstitch',n:'Red-stitch dark denim',c:'denim',z:WZ},
- {id:'sketch-jeans',n:'Hand-sketch print jeans',c:'denim',z:WZ,t:1},
- {id:'cord-pants',n:'Black corduroy trousers',c:'denim',z:WZ},
- {id:'wide-trousers',n:'Wide-leg chocolate trousers',c:'denim',z:WZ},
- {id:'watches',n:'Watch case, ask for models',c:'watches',z:['—'],t:1}
-];
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-let list=JSON.parse(localStorage.getItem('pc_list3')||'[]'),cur='all';
-
-/* header on scroll */
-const hd=$('#hd');const onS=()=>hd.classList.toggle('solid',scrollY>40);onS();addEventListener('scroll',onS,{passive:true});
-
-/* hero slideshow */
-(function(){
- const hero=$('#hero'),sl=$$('.slide'),dots=$('#dots'),N=sl.length,DUR=5500;let i=0,tm,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
- hero.style.setProperty('--dur',DUR+'ms');dots.style.setProperty('--dur',DUR+'ms');
- sl.forEach((s,k)=>{const b=document.createElement('button');b.setAttribute('aria-label','Slide '+(k+1)+': '+s.dataset.t);b.onclick=()=>go(k,true);dots.appendChild(b)});
- const bs=[...dots.children];
- function go(n,user){
-  i=(n+N)%N;sl.forEach((s,k)=>s.classList.toggle('on',k===i));
-  bs.forEach((b,k)=>{b.classList.remove('on','done');void b.offsetWidth;if(k<i)b.classList.add('done');if(k===i)b.classList.add('on')});
-  $('#cn').textContent=String(i+1).padStart(2,'0')+' / '+String(N).padStart(2,'0');$('#ct').textContent=sl[i].dataset.t;
-  clearTimeout(tm);if(!reduce)tm=setTimeout(()=>go(i+1),DUR);
- }
- $('#pv').onclick=()=>go(i-1,true);$('#nx').onclick=()=>go(i+1,true);
- hero.addEventListener('mouseenter',()=>{hero.classList.add('paused');clearTimeout(tm)});
- hero.addEventListener('mouseleave',()=>{hero.classList.remove('paused');go(i)});
- let x0;hero.addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});hero.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>50)go(i+(d<0?1:-1),true)});
- document.addEventListener('visibilitychange',()=>{document.hidden?clearTimeout(tm):go(i)});
- go(0);
-})();
-
-/* trending carousel, no prices */
-$('#track').innerHTML=P.filter(p=>p.t).map((p,k)=>`<a class="tt" href="#shop" data-id="${p.id}"><div class="im"><img src="img/${p.id}.jpg" alt="${p.n}" loading="lazy"><span class="no">0${k+1}</span></div><h3>${p.n}</h3><span>${CATS[p.c]}</span></a>`).join('');
-$$('.tt').forEach(a=>a.onclick=()=>setCat(P.find(p=>p.id===a.dataset.id).c));
-const step=()=>$('.tt').offsetWidth+20;
-$('#tp').onclick=()=>$('#track').scrollBy({left:-step(),behavior:'smooth'});$('#tn').onclick=()=>$('#track').scrollBy({left:step(),behavior:'smooth'});
-
-/* collections list with preview */
-const COL=[['jackets','Jackets & blazers','varsity'],['knit','Knitwear & sweats','leopard'],['shirts','Shirts, polos & tees','embroidered-shirt'],['denim','Denim & trousers','sketch-jeans'],['watches','Watches','watches']];
-$('#clist').innerHTML=COL.map((c,k)=>`<button class="crow${k?'':' on'}" data-k="${c[0]}" data-i="${k}"><span class="n">0${k+1}</span><h3>${c[1]}</h3><small>${P.filter(p=>p.c===c[0]).length} piece${P.filter(p=>p.c===c[0]).length>1?'s':''}</small></button>`).join('');
-$('#cprev').innerHTML=COL.map((c,k)=>`<img src="img/${c[2]}.jpg" alt="" class="${k?'':'on'}">`).join('');
-function prev(k){$$('#cprev img').forEach((m,j)=>m.classList.toggle('on',j===k));$$('.crow').forEach((r,j)=>r.classList.toggle('on',j===k))}
-$$('.crow').forEach(r=>{r.onmouseenter=()=>prev(+r.dataset.i);r.onfocus=()=>prev(+r.dataset.i);r.onclick=()=>{setCat(r.dataset.k);$('#shop').scrollIntoView({behavior:'smooth'})}});
-
-/* filters + grid */
-function drawFilters(){
- const all=[['all','All pieces',P.length]].concat(Object.entries(CATS).map(([k,l])=>[k,l,P.filter(p=>p.c===k).length]));
- $('#side').innerHTML='<h4>Shop by</h4>'+all.map(([k,l,n])=>`<button class="${cur===k?'on':''}" data-k="${k}">${l}<small>${n}</small></button>`).join('');
- $('#mtabs').innerHTML=all.map(([k,l])=>`<button class="${cur===k?'on':''}" data-k="${k}">${l}</button>`).join('');
- $$('#side button,#mtabs button').forEach(b=>b.onclick=()=>setCat(b.dataset.k));
-}
-function setCat(k){cur=k;drawFilters();drawGrid()}
-function drawGrid(){
- const g=$('#pgrid');g.innerHTML='';
- P.filter(p=>cur==='all'||p.c===cur).forEach(p=>{
-  const z=p.z||SZ,el=document.createElement('article');el.className='card';
-  el.innerHTML=`<div class="im"><img src="img/${p.id}.jpg" alt="${p.n}" loading="lazy"></div><h3>${p.n}</h3><div class="pr">${CATS[p.c]}</div><div class="row"><select aria-label="Size for ${p.n}">${z.map(s=>`<option>${s}</option>`).join('')}</select><button class="add">Add to list</button></div>`;
-  const btn=el.querySelector('.add'),sel=el.querySelector('select');
-  btn.onclick=()=>{add(p.id,sel.value);btn.textContent='Added';setTimeout(()=>btn.textContent='Add to list',1200)};
-  g.appendChild(el);
- });
-}
-/* list */
-const save=()=>{localStorage.setItem('pc_list3',JSON.stringify(list));$('#cnt').textContent=list.reduce((a,b)=>a+b.q,0);drawList()};
-function add(id,sz){const f=list.find(i=>i.id===id&&i.sz===sz);f?f.q++:list.push({id,sz,q:1});save();toast('Added to your list')}
-function drawList(){
- const lb=$('#lb');
- if(!list.length){lb.innerHTML='<p class="empty">Your list is empty.<br>Add pieces and send them in one message.</p>';return}
- lb.innerHTML=list.map((i,x)=>{const p=P.find(p=>p.id===i.id);return `<div class="li"><img src="img/${p.id}.jpg" alt=""><div><b>${p.n}</b><small>Size ${i.sz}</small></div><div class="q"><button data-x="${x}" data-d="-1" aria-label="Less">−</button>${i.q}<button data-x="${x}" data-d="1" aria-label="More">+</button></div></div>`}).join('');
- lb.querySelectorAll('button').forEach(b=>b.onclick=()=>{const it=list[+b.dataset.x];it.q+=+b.dataset.d;if(it.q<1)list.splice(+b.dataset.x,1);save()});
-}
-function openList(o){$('#list').classList.toggle('open',o);$('#scrim').classList.toggle('open',o);$('#list').setAttribute('aria-hidden',!o)}
-$('#openList').onclick=()=>openList(true);$('#closeList').onclick=()=>openList(false);$('#scrim').onclick=()=>openList(false);
-$('#send').onclick=()=>{
- if(!list.length){toast('Add something first');return}
- const nm=$('#nm').value.trim();
- let t=`Hi The Panther, ${nm?'this is '+nm+'. ':''}I would like to ask about these pieces:\n`;
- list.forEach(i=>{const p=P.find(p=>p.id===i.id);t+=`- ${p.n}, size ${i.sz}, qty ${i.q}\n`});
- t+='\nPlease share price, stock and delivery. (Sent from the website concept)';
- window.open('https://wa.me/'+$('#st').value+'?text='+encodeURIComponent(t),'_blank');
-};
-$('#wf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
- const t=`Hi The Panther, this is ${f.get('n')} from ${f.get('c')}. I run a shop and want wholesale ${f.get('t')} (about ${f.get('q')} pieces). Please share what is available.`;
- window.open('https://wa.me/917303036707?text='+encodeURIComponent(t),'_blank')};
-let tt;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1600)}
-const dr=$('#drawer');$('#menuBtn').onclick=()=>dr.classList.add('open');$('#closeMenu').onclick=()=>dr.classList.remove('open');$$('#drawer a').forEach(a=>a.onclick=()=>dr.classList.remove('open'));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){openList(false);dr.classList.remove('open')}});
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
-$$('.rv').forEach(el=>io.observe(el));
-drawFilters();drawGrid();save();
-</script>
+<script src="assets/site.js"></script>
 </body>
 </html>
