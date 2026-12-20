@@ -61,7 +61,7 @@ if($('#clist')){
  $('#clist').innerHTML=COL.map((c,k)=>{const n=P.filter(p=>p.c===c[0]).length;return `<button class="crow${k?'':' on'}" data-k="${c[0]}" data-i="${k}"><span class="n">0${k+1}</span><h3>${c[1]}</h3><small>${n} piece${n>1?'s':''}</small></button>`}).join('');
  $('#cprev').innerHTML=COL.map((c,k)=>`<img src="img/${c[2]}.jpg" alt="" class="${k?'':'on'}">`).join('');
  const prev=k=>{$$('#cprev img').forEach((m,j)=>m.classList.toggle('on',j===k));$$('.crow').forEach((r,j)=>r.classList.toggle('on',j===k))};
- $$('.crow').forEach(r=>{r.onmouseenter=()=>prev(+r.dataset.i);r.onfocus=()=>prev(+r.dataset.i);r.onclick=()=>{setCat(r.dataset.k);$('#pieces').scrollIntoView({behavior:'smooth'})}});
+ $$('.crow').forEach(r=>{r.onmouseenter=()=>prev(+r.dataset.i);r.onfocus=()=>prev(+r.dataset.i);r.onclick=()=>{if($('#pgrid')){setCat(r.dataset.k);$('#pieces').scrollIntoView({behavior:'smooth'})}else location.href='shop.html?c='+r.dataset.k+'#pieces'}});
 }
 
 /* filters + grid */
